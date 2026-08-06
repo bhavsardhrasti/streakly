@@ -123,42 +123,43 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="sticky top-0 z-30 backdrop-blur-md bg-background/80 border-b border-border/50"
       >
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+          <div className="flex items-center justify-between mb-3 sm:mb-4 gap-2">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <motion.div
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="p-3 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl"
+                className="p-2 sm:p-3 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg sm:rounded-xl flex-shrink-0"
               >
-                <Flame className="text-white" size={28} />
+                <Flame className="text-white" size={20} />
               </motion.div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <h1 className="text-3xl font-bold text-foreground">Habit Tracker</h1>
-                  {user && <span className="text-2xl ml-2">{user.avatar}</span>}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <h1 className="text-lg sm:text-3xl font-bold text-foreground truncate">Habit Tracker</h1>
+                  {user && <span className="text-lg sm:text-2xl flex-shrink-0">{user.avatar}</span>}
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  {user?.name && `Welcome, ${user.name}!`} Build consistent habits, one day at a time
+                <p className="text-xs sm:text-sm text-muted-foreground truncate">
+                  {user?.name ? `Welcome, ${user.name}!` : 'Build consistent habits'}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsFormOpen(true)}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl hover:shadow-lg transition-shadow"
+                className="flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold text-sm sm:text-base rounded-lg sm:rounded-xl hover:shadow-lg transition-shadow min-h-[44px] sm:min-h-auto"
               >
-                <Plus size={20} />
-                New Habit
+                <Plus size={18} className="sm:flex hidden" />
+                <span className="hidden sm:inline">New Habit</span>
+                <span className="sm:hidden">+</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsSettingsOpen(true)}
-                className="p-3 hover:bg-muted rounded-xl transition-colors"
+                className="p-2 sm:p-3 hover:bg-muted rounded-lg sm:rounded-xl transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <SettingsIcon size={20} className="text-foreground" />
               </motion.button>
@@ -166,23 +167,23 @@ export default function Home() {
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex gap-2 overflow-x-auto pb-2">
+          <div className="flex gap-1 sm:gap-2 overflow-x-auto pb-2 -mx-3 sm:mx-0 px-3 sm:px-0">
             {(['dashboard', 'achievements', 'analytics', 'insights'] as const).map(tab => (
               <motion.button
                 key={tab}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveTab(tab)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1 px-2 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap min-h-[44px] ${
                   activeTab === tab
                     ? 'bg-primary text-primary-foreground shadow-lg'
                     : 'bg-muted hover:bg-muted/80 text-foreground'
                 }`}
               >
-                {tab === 'dashboard' && '🏠 Dashboard'}
-                {tab === 'achievements' && <><Trophy size={18} /> Achievements</>}
-                {tab === 'analytics' && <><BarChart3 size={18} /> Analytics</>}
-                {tab === 'insights' && <><Lightbulb size={18} /> Insights</>}
+                {tab === 'dashboard' && <><span className="hidden sm:inline">🏠</span> <span className="sm:inline">Dashboard</span></>}
+                {tab === 'achievements' && <><Trophy size={16} className="sm:size-[18px]" /> <span className="hidden sm:inline">Achievements</span></>}
+                {tab === 'analytics' && <><BarChart3 size={16} className="sm:size-[18px]" /> <span className="hidden sm:inline">Analytics</span></>}
+                {tab === 'insights' && <><Lightbulb size={16} className="sm:size-[18px]" /> <span className="hidden sm:inline">Insights</span></>}
               </motion.button>
             ))}
           </div>
@@ -190,7 +191,7 @@ export default function Home() {
       </motion.header>
 
       {/* Main content */}
-      <main className="max-w-7xl mx-auto px-4 py-12">
+      <main className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-12">
         <AnimatePresence mode="wait">
           {/* Dashboard Tab */}
           {activeTab === 'dashboard' && (
@@ -199,7 +200,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="space-y-8"
+              className="space-y-4 sm:space-y-8"
             >
               {/* User Profile */}
               {user && (
@@ -233,7 +234,7 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
                 >
-                  <h2 className="text-xl font-bold text-foreground mb-4">Filter by Category</h2>
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground mb-3 sm:mb-4">Filter by Category</h2>
                   <CategoryFilter
                     categories={categories}
                     selectedCategory={selectedCategory}
@@ -248,7 +249,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <h2 className="text-xl font-bold text-foreground mb-6">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground mb-4 sm:mb-6">
                   {selectedCategory ? `${selectedCategory} Habits` : 'All Habits'} ({filteredHabits.length})
                 </h2>
 
@@ -273,7 +274,7 @@ export default function Home() {
                 ) : (
                   <motion.div
                     layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"
                   >
                     <AnimatePresence mode="popLayout">
                       {filteredHabits.map(habit => {
@@ -340,11 +341,11 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="space-y-6"
+              className="space-y-4 sm:space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-foreground mb-4">Your Personalized Insights</h2>
-                <p className="text-muted-foreground mb-6">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2 sm:mb-4">Your Personalized Insights</h2>
+                <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
                   Track your progress and discover patterns in your habit formation.
                 </p>
               </div>
@@ -368,7 +369,7 @@ export default function Home() {
               ) : (
                 <motion.div
                   layout
-                  className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6"
                 >
                   {habits.map((habit, idx) => {
                     const insight = getHabitInsights(habit);
@@ -378,9 +379,9 @@ export default function Home() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="bg-gradient-to-br from-card to-card/50 rounded-2xl p-6 border border-border/50"
+                        className="bg-gradient-to-br from-card to-card/50 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-border/50"
                       >
-                        <h3 className="font-bold text-lg text-foreground mb-4">{habit.name}</h3>
+                        <h3 className="font-bold text-base sm:text-lg text-foreground mb-3 sm:mb-4">{habit.name}</h3>
                         <div className="space-y-3 text-sm">
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Completions:</span>
