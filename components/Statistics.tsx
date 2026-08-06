@@ -52,7 +52,7 @@ export const Statistics = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
       {stats.map((stat, idx) => {
         const Icon = stat.icon;
         return (
@@ -62,17 +62,17 @@ export const Statistics = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
             whileHover={{ y: -5 }}
-            className="p-6 rounded-2xl bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-shadow"
+            className="p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-shadow"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div className={`p-3 rounded-xl bg-gradient-to-br ${stat.color}`}>
-                <Icon className="text-white" size={24} />
+            <div className="flex items-center justify-between mb-2 sm:mb-4">
+              <div className={`p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gradient-to-br ${stat.color}`}>
+                <Icon className="text-white" size={18} />
               </div>
             </div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-1">
+            <h3 className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">
               {stat.label}
             </h3>
-            <p className="text-3xl font-bold text-foreground">{stat.value}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-foreground">{stat.value}</p>
           </motion.div>
         );
       })}
